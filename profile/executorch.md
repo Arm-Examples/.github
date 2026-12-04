@@ -93,7 +93,7 @@ and application with the selected FVP or hardware target.
 - A CMSIS device family pack for the device and either an existing board support
   layer or enough board information to create one.
 - A CMSIS-DAP, ST-Link, ULINKplus, or J-Link debug connection supported by the
-  [CMSIS Debugger](https://marketplace.visualstudio.com/items?itemName=Arm.vscode-arm-debugger).
+  [CMSIS Debugger](https://marketplace.visualstudio.com/items?itemName=Arm.vscode-cmsis-debugger).
 - [Keil Studio for VS Code](https://marketplace.visualstudio.com/items?itemName=Arm.keil-studio-pack),
   the VS Code Python extension, and the CMSIS Developer Assistant.
 - An MCP-compatible AI coding agent configured by the Developer Assistant.
