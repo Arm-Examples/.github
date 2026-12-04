@@ -32,19 +32,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Using a progressive relaxation strategy that maximizes cache reuse without breaking correctness.
-      - name: Restore lychee cache
+      - name: Restore Lychee cache
         id: lychee-cache
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lycheecache
-          key: lychee-${{ runner.os }}-${{ github.ref_name }}-${{ hashFiles('.lycheeignore', 'profile/**/*.md') }}
-          restore-keys: |
-            lychee-${{ runner.os }}-${{ github.ref_name }}-
-            lychee-${{ runner.os }}-
+          key: lychee-${{ runner.os }}-${{ hashFiles('.lycheeignore', '.github/workflows/link-check.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lychee-${{ runner.os }}-${{ hashFiles('.lycheeignore', '.github/workflows/link-check.yml') }}-
 
       - name: Check links in Markdown files
-        uses: lycheeverse/lychee-action@v2
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail: true
@@ -61,9 +59,13 @@ jobs:
             --max-redirects 2
             "profile/**/*.md"
 
-      - name: Save lychee cache
-        if: always() && steps.lychee-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
+      - name: Save Lychee cache
+        # Lychee writes its cache on exit code 2 as well, when some links fail.
+        if: >-
+          !cancelled() &&
+          (steps.lychee.outputs.exit_code == '0' || steps.lychee.outputs.exit_code == '2') &&
+          hashFiles('.lycheecache') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lycheecache
-          key: lychee-${{ runner.os }}-${{ github.ref_name }}-${{ hashFiles('.lycheeignore', 'profile/**/*.md') }}
+          key: ${{ steps.lychee-cache.outputs.cache-primary-key }}
