@@ -48,7 +48,7 @@ The [SDS-Framework](https://www.keil.arm.com/packs/sds-arm) is a workbench for M
 
 ![Embedded Development Workflow](Embedded_Development.png "Embedded Development Workflow")
 
-Discover [Arm's ML ecosystem partners](https://www.arm.com/partners/ai-and-ml) offering optimized models, tools, and solutions for edge AI applications.
+Discover [Arm's ML ecosystem partners](https://www.arm.com/partners) offering optimized models, tools, and solutions for edge AI applications.
 
 ## More Edge AI Developer Resources
 
