@@ -79,7 +79,7 @@ on Cortex-M and Ethos-U hardware.
 | Example | Hardware | Content |
 |:--------|:---------|:--------|
 | [ExecuTorch template](https://github.com/Arm-Examples/ExecuTorch-template) | Cortex-M and Ethos-U | **Recommended starting point for new projects.** Select **Use this template** to create a CMSIS or Zephyr application using ExecuTorch. |
-| [ExecuTorch-Face-Recognition](https://github.com/ReinhardKeil/ExecuTorch-Face-Recognition) | Alif AppKit-E8, Corstone-320 FVP | ExecuTorch webinar example that runs YOLO26n face detection and MobileFaceNet embeddings on Ethos-U85. |
+| [ExecuTorch-Face-Recognition](https://github.com/Arm-Examples/ExecuTorch-Face-Recognition) | Alif AppKit-E8, Corstone-320 FVP | ExecuTorch webinar example that runs YOLO26n face detection and MobileFaceNet embeddings on Ethos-U85. |
 | [CMSIS-ExecuTorch](https://github.com/Arm-Examples/CMSIS-ExecuTorch) | Various | Earlier CMSIS-only template retained for existing projects. |
 | [CMSIS-Executorch-Traffic-Counter](https://github.com/Arm-Examples/CMSIS-Executorch-Traffic-Counter) | Alif DevKit-E7 | Ultralytics YOLO26n ported to Ethos-U55 using the [CMSIS Developer Assistant](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant). |
 
