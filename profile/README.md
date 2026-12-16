@@ -23,13 +23,17 @@ Keil Studio is Arm's new IDE for embedded development directly in Visual Studio 
 
 ### CMSIS Developer Assistant
 
-The [CMSIS Developer Assistant](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant) connects AI coding agents to CMSIS, CMake-native, and Zephyr-based embedded projects. It gives agents access to project information, documentation, build tools, the debugger, and target hardware.
+The [CMSIS Developer Assistant (CDA)](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant) connects Keil Studio to AI coding agents for CMSIS, CMake-native, and Zephyr-based embedded project development. It gives agents access to project information, documentation, build tools, the debugger, and target hardware.
 
-Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant), then run **CMSIS Developer Assistant: Configure Agent** from the VS Code Command Palette.
+Install CDA from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant), then run **CMSIS Developer Assistant: Configure Agent** from the VS Code Command Palette.
 
 | Example | Hardware | Content |
 |:--------|:---------|:--------|
 | [CMSIS Developer Assistant Introduction](https://github.com/Arm-Examples/CMSIS_Developer_Assistant_Introduction) | PIC32CK GC Curiosity Ultra | Introduction webinar and example created with the assistant: a real-time spectrum analyzer with separate production and self-test board layers. |
+| [CDA-ToF](https://github.com/Arm-Examples/CDA-ToF) | NUCLEO-C562RE + X-NUCLEO-53L7A1 | Time-of-flight ranging example that streams data from an 8 × 8 multizone sensor using Synchronous Data Streaming (SDS). |
+| [CDA-User-Knowledge](https://github.com/Arm-Examples/CDA-User-Knowledge) | — | Shows how to extend the assistant’s knowledge base with Markdown guidance that can be shared across AI agents. |
+
+> The section [ExecuTorch on Real Devices](#executorch-on-real-devices) contains more CDA examples.
 
 ### RTOS Applications
 
@@ -75,6 +79,7 @@ on Cortex-M and Ethos-U hardware.
 | Example | Hardware | Content |
 |:--------|:---------|:--------|
 | [ExecuTorch template](https://github.com/Arm-Examples/ExecuTorch-template) | Cortex-M and Ethos-U | **Recommended starting point for new projects.** Select **Use this template** to create a CMSIS or Zephyr application using ExecuTorch. |
+| [ExecuTorch-Face-Recognition](https://github.com/ReinhardKeil/ExecuTorch-Face-Recognition) | Alif AppKit-E8, Corstone-320 FVP | ExecuTorch webinar example that runs YOLO26n face detection and MobileFaceNet embeddings on Ethos-U85. |
 | [CMSIS-ExecuTorch](https://github.com/Arm-Examples/CMSIS-ExecuTorch) | Various | Earlier CMSIS-only template retained for existing projects. |
 | [CMSIS-Executorch-Traffic-Counter](https://github.com/Arm-Examples/CMSIS-Executorch-Traffic-Counter) | Alif DevKit-E7 | Ultralytics YOLO26n ported to Ethos-U55 using the [CMSIS Developer Assistant](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant). |
 
